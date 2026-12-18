@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MA'HAD RAUDHATUL ISLAM ATTOHIRIYAH</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:10px;background:#f5f5f5;padding-bottom:20px}
+.header{text-align:center;background:#fff;padding:14px;border-radius:8px}.header h2{margin:0;font-size:17px}.header p{margin:5px 0 0;font-size:11px}
+.box{background:#fff;padding:13px;border-radius:8px;margin-top:10px}.box h3{margin:0 0 10px;color:#0a6b2e;font-size:14px;border-bottom:2px solid #0a6b2e;padding-bottom:6px}
+label{font-size:12px;font-weight:bold;display:block;margin-bottom:4px}input,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;font-size:13px}
+.btn-hijau{width:100%;background:#0a6b2e;color:#fff;border:none;padding:11px;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;margin-top:10px}
+.btn-edit{background:#ff9800;color:#fff;border:none;width:34px;height:34px;border-radius:6px;cursor:pointer}.btn-hapus{background:#d32f2f;color:#fff;border:none;width:34px;height:34px;border-radius:6px;cursor:pointer}.btn-jajan{background:#ff9800;color:#fff;border:none;width:34px;height:34px;border-radius:6px;cursor:pointer}
+.btn-tambah{background:#0a6b2e;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:bold}
+.btn-download{background:#1565c0;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:13px}
+.btn-download-all{background:#d32f2f;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:13px}
+.btn-kembali{background:#fff;border:1px solid #0a6b2e;color:#0a6b2e;padding:7px 14px;border-radius:20px;font-weight:bold;cursor:pointer;margin-bottom:10px}
+.btn-logout{background:#d32f2f;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.top-menu{display:flex;gap:8px;margin-top:10px}.top-menu button{flex:1;padding:11px 8px;border-radius:8px;border:none;font-weight:bold;cursor:pointer}
+.dropdown-nama{position:relative}.list-nama-dropdown{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid #ccc;max-height:260px;overflow-y:auto;z-index:50}.list-nama-dropdown.open{display:block}
+.item-nama{padding:10px 12px;border-bottom:1px solid #eee;cursor:pointer}.item-nama:hover{background:#e8f5e9}
+.tahun-box{background:#e8f5e9;border:2px solid #0a6b2e;border-radius:10px;padding:10px;margin-top:12px}
+.grid-bulan{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}.kotak-bulan{border:2px solid #333;border-radius:10px;padding:10px 4px;text-align:center;font-weight:bold;cursor:pointer;background:#fff;font-size:12px}.kotak-bulan small{display:block;font-size:10px;font-weight:normal}.kotak-bulan.lunas{background:#d4edda;border-color:#0a6b2e;color:#0a6b2e}.kotak-bulan.sebagian{background:#fff3cd;border-color:#f5a400}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;justify-content:center;align-items:center;padding:10px}.modal.open{display:flex}
+.modal-box{background:#fff;width:100%;max-width:430px;border-radius:10px;max-height:92vh;overflow-y:auto}.modal-box.besar{max-width:980px}
+.modal-head{background:#0a6b2e;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}.modal-head.ungu{background:#6a1b9a}.modal-head.oranye{background:#ef6c00}.modal-head.biru{background:#1565c0}.modal-head button{background:#fff;border:none;width:26px;height:26px;border-radius:50%;cursor:pointer;font-weight:bold}
+.modal-body{padding:12px}.row-spp{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #eee}.row-spp .lbl{width:72px;font-size:13px;font-weight:bold}.row-spp .isi{flex:1}.row-spp input{padding:7px 8px}
+.ceklis{width:26px;height:26px;border:2px solid #999;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer}.ceklis.on{background:#0a6b2e;border-color:#0a6b2e;color:#fff}
+.total-box{background:#e8f5e9;padding:10px;border-radius:8px;margin-top:12px;text-align:center}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:10px;font-size:12px}th{background:#0a6b2e;color:#fff;padding:8px 5px}td{padding:8px 5px;border:1px solid #ddd;text-align:center}td.kiri{text-align:left}
+.tab-filter{display:flex;gap:6px;margin:10px 0}.tab-filter button{flex:1;padding:8px;border:1px solid #ccc;border-radius:20px;background:#fff;cursor:pointer;font-weight:bold}.tab-filter button.aktif{background:#0a6b2e;color:#fff}
+.row-nama-bawah{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-bottom:1px solid #eee}.aksi-kanan{display:flex;gap:5px}
+.grid-kartu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kartu{border:2px solid #0a6b2e;border-radius:10px;padding:14px 4px;text-align:center;cursor:pointer;background:#fff}.kartu b{font-size:14px;color:#0a6b2e;display:block}
+#statusSync{text-align:center;font-size:12px;padding:8px;border-radius:8px;margin-top:10px;background:#fff3cd}
+.halaman{display:none}.halaman.aktif{display:block}
+.grid-beranda{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.menu-beranda{background:#fff;border:1px solid #eee;border-radius:14px;padding:18px 8px;text-align:center;cursor:pointer}.menu-beranda .ic{font-size:36px}.menu-beranda b{display:block;font-size:13px;margin-top:6px}.menu-beranda small{font-size:11px;color:#888}
+.menu-beranda.lebar{grid-column:span 2}
+.progress{height:14px;background:#e0e0e0;border-radius:10px;overflow:hidden;margin:6px 0}.progress div{height:100%;transition:width .3s}
+.box-kunci{background:#ffebee;border:2px solid #d32f2f;padding:10px;border-radius:8px;text-align:center;color:#d32f2f;font-weight:bold;margin-bottom:10px}
+/* LOGIN */
+#pageLogin{position:fixed;inset:0;background:linear-gradient(180deg,#0a6b2e,#0e8a3e);z-index:200;display:flex;justify-content:center;align-items:center;padding:16px}#pageLogin.sembunyi{display:none}
+.login-card{background:#fff;width:100%;max-width:380px;border-radius:16px;padding:22px;text-align:center}
+.login-card input{margin-top:8px}
+#printArea{display:none}
+@media print{ body *{visibility:hidden} #printArea,#printArea *{visibility:visible} #printArea{display:block;position:absolute;left:0;top:0;width:100%;padding:15px} .modal{display:none!important} }
+@media(max-width:600px){.grid-kartu{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ADMIN ================= -->
+<div id="pageLogin">
+  <div class="login-card">
+    <img src="logo.png" onerror="this.style.display='none'" style="width:90px;height:90px;border-radius:50%;border:3px solid #d4af37;object-fit:cover;background:#fff;">
+    <h2 style="margin:10px 0 2px;color:#0a6b2e;font-size:18px;">MA'HAD RAUDHATUL ISLAM<br>ATTOHIRIYAH</h2>
+    <p style="font-size:12px;color:#666;margin:0;">Cidaun, Cianjur Selatan • Login Admin</p>
+    <div style="text-align:left;margin-top:16px;">
+      <label>Username</label><input id="loginUser" placeholder="Masukkan username" autocomplete="username">
+      <label style="margin-top:10px;">Password</label><input id="loginPass" type="password" placeholder="Masukkan password" autocomplete="current-password">
+    </div>
+    <div id="loginError" style="display:none;background:#ffebee;color:#d32f2f;padding:8px;border-radius:8px;font-size:12px;font-weight:bold;margin-top:10px;">❌ Username / Password salah!</div>
+    <button class="btn-hijau" onclick="doLogin()">🔐 MASUK</button>
+    <p style="font-size:11px;color:#999;margin-top:12px;">Username: <b>admin</b> • Password: <b>admin</b><br><small>Hubungi pengelola jika lupa password</small></p>
+  </div>
+</div>
+
+<!-- ================= BERANDA ================= -->
+<div id="pageBeranda" class="halaman">
+  <div class="header">
+    <div style="display:flex;gap:10px;align-items:center;text-align:left;">
+      <img src="logo.png" onerror="this.src='https://via.placeholder.com/70x70/0a6b2e/ffffff?text=MA%27HAD'" style="width:64px;height:64px;border-radius:50%;border:3px solid #d4af37;object-fit:cover;background:#fff;flex-shrink:0;">
+      <div style="flex:1;"><h2 style="font-size:15px;">MA'HAD RAUDHATUL ISLAM ATTOHIRIYAH</h2><p>Kp. Simpang Jambe Rt.001/Rw.002 Desa Sukapura Kec. Cidaun Kab. Cianjur 43275</p></div>
+      <button class="btn-logout" onclick="doLogout()">Keluar</button>
+    </div>
+  </div>
+  <div id="statusSync">⏳ Menghubungkan ke Google Sheet...</div>
+
+  <!-- JADWAL SHOLAT -->
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><b>🕌 Jadwal Sholat</b><span style="background:#e8f5e9;color:#0a6b2e;padding:4px 10px;border-radius:20px;font-size:11px;">● Hari ini</span></div>
+    <div style="font-size:11px;color:#888;">Cianjur Selatan • <span id="tglBeranda"></span></div>
+    <div id="jadwalSholat" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px;text-align:center;"><div>Memuat jadwal...</div></div>
+    <div id="sholatBerikutnya" style="background:#e8f5e9;padding:8px;border-radius:8px;margin-top:8px;text-align:center;font-size:12px;font-weight:bold;color:#0a6b2e;"></div>
+  </div>
+
+  <!-- STATISTIK MINI -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;">
+    <div class="box" style="text-align:center;margin:0;"><b id="statTotalSantri" style="font-size:16px;color:#0a6b2e;">0</b><br><small>Total Santri</small></div>
+    <div class="box" style="text-align:center;margin:0;"><b id="statJajanHariIni" style="font-size:12px;color:#ef6c00;">Rp. 0</b><br><small>Jajan Hari Ini</small></div>
+    <div class="box" style="text-align:center;margin:0;"><b id="statTazali" style="font-size:12px;color:#1565c0;">Rp. 0</b><br><small>Total Tazali</small></div>
+  </div>
+
+  <h3 style="margin:14px 0 2px;">Menu Utama - Klik untuk Masuk</h3>
+  <div class="grid-beranda">
+    <div class="menu-beranda" onclick="pindahHalaman('pageDataSantri')"><div class="ic">👥</div><b>Data Santri</b><small id="statSantriMenu">0 santri • Database</small></div>
+    <div class="menu-beranda" onclick="pindahHalaman('pageSPP')"><div class="ic">💰</div><b>SPP</b><small>Infaq Bulanan</small></div>
+    <div class="menu-beranda" onclick="pindahHalaman('pageJajan')"><div class="ic">🛒</div><b>Uang Jajan</b><small>Target Harian + Kunci 🔒</small></div>
+    <div class="menu-beranda" onclick="pindahHalaman('pageTazali')"><div class="ic">🕋</div><b>Tazali</b><small>Tabungan Ziarah Wali</small></div>
+    <div class="menu-beranda lebar" onclick="pindahHalaman('pageLaporan')"><div class="ic">📊</div><b>Laporan</b><small>Rekap • Download PDF • Tunggakan</small></div>
+  </div>
+
+  <div class="box"><h3>⚠️ Perhatian Jajan Hari Ini</h3><div id="listJajanBermasalah">Memuat...</div></div>
+  <div style="text-align:center;margin:14px 0;font-size:13px;">📷 @raudhatulislam.cianjur</div>
+</div>
+
+<!-- ================= DATA SANTRI ================= -->
+<div id="pageDataSantri" class="halaman">
+  <button class="btn-kembali" onclick="pindahHalaman('pageBeranda')">← Beranda</button>
+  <div class="box"><h3>👥 Data Santri - Database</h3>
+    <input id="cariDB" placeholder="🔍 Cari nama / kelas / alamat..." oninput="renderDatabase()" style="margin-bottom:8px;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn-tambah" onclick="bukaTambahSantri()">➕ Tambah Santri</button><button class="btn-download" onclick="downloadPDFDatabase()">📥 Download Database PDF</button></div>
+    <div id="isiDatabase"></div>
+  </div>
+  <div class="box"><h3>DAFTAR SANTRI PER KELAS</h3><div id="areaRekap"></div></div>
+</div>
+
+<!-- ================= SPP ================= -->
+<div id="pageSPP" class="halaman">
+  <button class="btn-kembali" onclick="pindahHalaman('pageBeranda')">← Beranda</button>
+  <div class="top-menu"><button style="background:#6a1b9a;color:#fff;" onclick="pindahHalaman('pageDataSantri')">🗄️ Database Santri</button><button style="background:#0a6b2e;color:#fff;" onclick="bukaTambahSantri()">➕ Tambah Santri</button></div>
+  <div class="box">
+    <h3>💰 Input Pembayaran Bulanan Santri (SPP)</h3>
+    <label>1. Kelas Ma'had</label><select id="fKelasAtas" onchange="pilihKelasAtas(this.value)"><option>I'dad</option><option>Ibtida</option><option>Wusto</option><option>Ulya</option></select>
+    <label style="margin-top:10px;">2. Santri</label><select id="fJKAtas" onchange="pilihJKAtas(this.value)"><option>Putera</option><option>Puteri</option></select>
+    <label style="margin-top:10px;">3. Pilih Nama Santri <span id="infoJumlahNama"></span></label>
+    <div class="dropdown-nama"><input id="cariNama" placeholder="Klik untuk lihat daftar nama ▼" readonly onclick="toggleDropdownNama()" oninput="renderDropdownNama()"><div class="list-nama-dropdown" id="listNamaDropdown"></div></div>
+    <div id="namaTerpilihBox" style="background:#e8f5e9;padding:9px;border-radius:8px;margin-top:8px;display:none;text-align:center;font-weight:bold;"></div>
+    <div class="tahun-box"><label>4. Pilih Tahun Pembayaran</label><select id="fTahun" onchange="renderBulanAtas()"><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select><div class="grid-bulan" id="gridBulanAtas"></div>
+    <div id="areaSimpanBulan" style="display:none;"><button class="btn-hijau" onclick="simpanPembayaranBulan()">SIMPAN KE GOOGLE SHEET</button><div id="teksSetelahSimpan" style="text-align:center;font-size:13px;margin-top:8px;"></div></div></div>
+  </div>
+</div>
+
+<!-- ================= UANG JAJAN ================= -->
+<div id="pageJajan" class="halaman">
+  <button class="btn-kembali" onclick="pindahHalaman('pageBeranda')">← Beranda</button>
+  <div class="box"><h3>🛒 Uang Jajan Santri - Rekap Hari Ini</h3><p style="font-size:12px;">Merah = lewat target / terkunci 🔒. Klik 💰 untuk detail per santri. Target reset otomatis besok.</p><div id="rekapJajanHariIni"></div></div>
+</div>
+
+<!-- ================= TAZALI ================= -->
+<div id="pageTazali" class="halaman">
+  <button class="btn-kembali" onclick="pindahHalaman('pageBeranda')">← Beranda</button>
+  <div class="box">
+    <h3>🕋 Tazali - Tabungan Ziarah Wali</h3>
+    <p style="font-size:13px;line-height:1.6;">Tabungan khusus Wali Santri untuk keperluan <b>Ziarah</b>. Dicatat per santri, total terkumpul bisa dilihat di Beranda.</p>
+    <label>1. Pilih Santri / Wali Santri</label><select id="tazaliSantri" onchange="renderTazali()"></select>
+    <div id="infoTazali" style="background:#e8f5e9;padding:12px;border-radius:8px;margin-top:10px;text-align:center;"></div>
+    <label style="margin-top:10px;">2. Nominal Setoran</label><input id="tazaliNominal" type="number" placeholder="Contoh: 50000">
+    <label style="margin-top:8px;">Keterangan</label><input id="tazaliKet" placeholder="Contoh: Setoran bulan Desember">
+    <button class="btn-hijau" onclick="simpanTazali()">➕ TAMBAH TABUNGAN TAZALI</button>
+    <h3 style="margin-top:16px;">Riwayat Tabungan</h3><div id="listTazali"></div>
+    <h3 style="margin-top:16px;">Rekap Semua Wali Santri</h3><div id="rekapTazaliSemua"></div>
+  </div>
+</div>
+
+<!-- ================= LAPORAN ================= -->
+<div id="pageLaporan" class="halaman">
+  <button class="btn-kembali" onclick="pindahHalaman('pageBeranda')">← Beranda</button>
+  <div class="box"><h3>📊 Laporan & Download PDF</h3>
+    <p style="font-size:13px;line-height:1.6;">Download laporan untuk dibagikan ke pengurus / wali santri.</p>
+    <button class="btn-download" style="width:100%;margin-top:6px;" onclick="downloadPDFDatabase()">📥 Download Database Santri - PDF</button>
+    <button class="btn-download" style="width:100%;margin-top:8px;background:#0a6b2e;" onclick="downloadPDFTazali()">📥 Download Rekap Tazali - PDF</button>
+    <button class="btn-download-all" style="width:100%;margin-top:8px;" onclick="alert('Pilih santri di Data Santri → klik namanya → Download PDF untuk bukti per santri.')">📥 Download Bukti Per Santri - PDF</button>
+  </div>
+  <div class="box"><h3>⚠️ Tunggakan SPP</h3><p style="font-size:12px;">Santri yang belum lunas Listrik / Beras / Lauk Pauk:</p><div id="listTunggakan"></div></div>
+  <div class="box"><h3>📊 Rekap Keuangan Per Kelas</h3><div id="rekapKeuanganKelas"></div></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modalSPP"><div class="modal-box"><div class="modal-head"><b id="judulSPP">SPP Bulan</b><button onclick="tutupSPP()">X</button></div><div class="modal-body" id="bodySPP"></div></div></div>
+<div class="modal" id="modalTambah"><div class="modal-box"><div class="modal-head"><b id="judulTambah">Tambah Santri</b><button onclick="tutupTambah()">X</button></div><div class="modal-body">
+<label>Nama Lengkap</label><input id="tNama"><label style="margin-top:8px;">Tanggal Lahir</label><input id="tTgl" type="date"><label style="margin-top:8px;">Alamat</label><input id="tAlamat"><label style="margin-top:8px;">Nama Ibu</label><input id="tIbu"><label style="margin-top:8px;">Nama Ayah</label><input id="tAyah"><label style="margin-top:8px;">Nomor Telepon</label><input id="tTelp"><label style="margin-top:8px;">Kelas</label><select id="tKelas"><option>I'dad</option><option>Ibtida</option><option>Wusto</option><option>Ulya</option></select><label style="margin-top:8px;">Santri</label><select id="tJK"><option>Putera</option><option>Puteri</option></select>
+<button class="btn-hijau" onclick="simpanTambahSantri()">SIMPAN KE GOOGLE SHEET</button></div></div></div>
+<div class="modal" id="modalJajan"><div class="modal-box besar"><div class="modal-head oranye"><b id="judulJajan">💰 Uang Jajan Harian</b><button onclick="tutupJajan()">X</button></div><div class="modal-body"><div id="infoSaldoJajan" style="background:#fff3e0;padding:12px;border-radius:8px;text-align:center;margin-bottom:10px;"></div><div id="infoTargetJajan" style="background:#e3f2fd;padding:12px;border-radius:8px;margin-bottom:10px;"></div><div id="boxKunciJajan"></div><div style="background:#f5f5f5;padding:10px;border-radius:8px;"><label>Tanggal</label><input id="jTgl" type="date"><label style="margin-top:8px;">Keterangan</label><input id="jKet" placeholder="Isi keterangan..."><div style="display:flex;gap:8px;margin-top:8px;"><div style="flex:1;"><label>💵 Masuk (Terima)</label><input id="jMasuk" type="number" placeholder="0"></div><div style="flex:1;"><label>🛒 Keluar (Pakai)</label><input id="jKeluar" type="number" placeholder="0"></div></div><button id="btnSimpanJajan" class="btn-hijau" style="background:#ef6c00;" onclick="simpanJajan()">➕ TAMBAH KE BUKU JAJAN</button></div><div id="isiJajan"></div></div></div></div>
+<div id="printArea"></div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbw155Ek707_yfDj_IE4OtB8boW-z9BxpdvrDUn4QRfvfLriJjAqgH5UQnTqwLR9saieLA/exec";
+const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","Nopember","Desember"];
+const KELAS = ["I'dad","Ibtida","Wusto","Ulya"];
+function fmtRp(n){ return "Rp. " + (n||0).toLocaleString('id-ID'); }
+function angkaDariRp(s){ return parseInt(String(s||"").replace(/[^0-9]/g,""))||0; }
+function fmtTgl(t){ if(!t) return "-"; try{ return new Date(t).toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}); }catch(e){ return t; } }
+function tglHariIni(){ return new Date().toISOString().slice(0,10); }
+let santriList = [];
+let kelasAtas="I'dad", jkAtas="Putera", namaAtasIdx=-1;
+let rekapKelasIdx=-1, rekapJK="Putera", rekapDetailIdx=-1, sppIdx=-1, sppBulan="", sppTahun="2026", editIdx=-1, cariBawah="", jajanIdx=-1, jajanTerbuka=false;
+let jajanList = JSON.parse(localStorage.getItem('jajanHarian')||'[]'); // {id,idSantri,tanggal,ket,masuk,keluar}
+let targetList = JSON.parse(localStorage.getItem('targetJajan')||'{}'); // {idSantri:10000}
+let tazaliList = JSON.parse(localStorage.getItem('tazaliWali')||'[]'); // {id,idSantri,tanggal,ket,nominal}
+function keyBulan(b,t){ return b+" "+t; }
+function adaCeklis(d){ return d.cekListrik||d.cekBeras||d.cekLauk||d.cekJajan||d.cekLain; }
+function statusPokok(d){ if(!d) return {lunas:false,belum:["Listrik","Beras","Lauk Pauk"]}; let belum=[]; if(!d.cekListrik) belum.push("Listrik"); if(!d.cekBeras) belum.push("Beras"); if(!d.cekLauk) belum.push("Lauk Pauk"); return {lunas:belum.length===0, belum}; }
+function hitungTotalCeklis(d){ let t=0,liter=0; if(d.cekListrik) t+=d.listrik||0; if(d.cekBeras){ if(d.berasMode==='uang') t+=d.berasUang||0; else liter+=d.berasLiter||0; } if(d.cekLauk) t+=d.lauk||0; if(d.cekJajan) t+=d.jajan||0; if(d.cekLain) t+=d.lainRp||0; return {t,liter}; }
+function getJajanSantri(s){ return jajanList.filter(j=>j.idSantri===s.id); }
+function getTarget(s){ return targetList[s.id] || 10000; }
+function jajanHariIni(s){ return getJajanSantri(s).filter(j=>j.tanggal===tglHariIni()).reduce((a,j)=>a+(j.keluar||0),0); }
+function terkunci(s){ return jajanHariIni(s) >= getTarget(s) && !jajanTerbuka; }
+
+// ===== LOGIN =====
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value.trim();
+  if(u==="admin" && p==="admin"){
+    document.getElementById('loginError').style.display="none";
+    document.getElementById('pageLogin').classList.add('sembunyi');
+    sessionStorage.setItem('loginAdmin','1');
+    pindahHalaman('pageBeranda');
+  } else {
+    document.getElementById('loginError').style.display="block";
+  }
+}
+function doLogout(){
+  if(!confirm("Keluar dari Admin?")) return;
+  sessionStorage.removeItem('loginAdmin');
+  document.getElementById('loginPass').value="";
+  document.getElementById('pageLogin').classList.remove('sembunyi');
+}
+document.getElementById('loginPass').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+if(sessionStorage.getItem('loginAdmin')==='1'){ document.getElementById('pageLogin').classList.add('sembunyi'); }
+
+// ===== PINDAH HALAMAN =====
+function pindahHalaman(id){
+  document.querySelectorAll('.halaman').forEach(h=>h.classList.remove('aktif'));
+  document.getElementById(id).classList.add('aktif');
+  window.scrollTo(0,0);
+  if(id==='pageBeranda') renderBeranda();
+  if(id==='pageDataSantri'){ renderDatabase(); renderRekap(); }
+  if(id==='pageJajan') renderRekapJajanHariIni();
+  if(id==='pageTazali') renderTazali();
+  if(id==='pageLaporan') renderLaporan();
+}
+function renderBeranda(){
+  let jajanHariIniTotal=0, terkunciCount=0, bermasalah=[], totalTazali=0;
+  tazaliList.forEach(z=> totalTazali += z.nominal||0);
+  santriList.forEach(s=>{ const h=jajanHariIni(s); jajanHariIniTotal+=h; if(terkunci(s)){ terkunciCount++; bermasalah.push(s); } });
+  document.getElementById('statTotalSantri').innerText=santriList.length;
+  document.getElementById('statJajanHariIni').innerText=fmtRp(jajanHariIniTotal);
+  document.getElementById('statTazali').innerText=fmtRp(totalTazali);
+  document.getElementById('statSantriMenu').innerText=santriList.length+" santri • Database";
+  document.getElementById('listJajanBermasalah').innerHTML=bermasalah.length?bermasalah.map(s=>`<div style="padding:8px;border:1px solid #ffcccc;background:#ffebee;border-radius:8px;margin-bottom:6px;">🔒 <b>${s.nama}</b> - ${s.kelas} ${s.jk} - Sudah ${fmtRp(jajanHariIni(s))} / ${fmtRp(getTarget(s))} <button class="btn-jajan" onclick="bukaJajan(${santriList.indexOf(s)})">💰</button></div>`).join(""):`<p style="color:green;">✅ Alhamdulillah, hari ini belum ada santri yang lewat target.</p>`;
+}
+function renderLaporan(){
+  // Tunggakan
+  let tung=[];
+  santriList.forEach(s=>{ let belumBulan=[]; Object.keys(s.bayar||{}).forEach(k=>{ const d=s.bayar[k]; if(adaCeklis(d) && !statusPokok(d).lunas) belumBulan.push(k+" ("+statusPokok(d).belum.join(", ")+")"); }); if(belumBulan.length) tung.push({s, belumBulan}); });
+  document.getElementById('listTunggakan').innerHTML = tung.length ? tung.map(t=>`<div style="padding:8px;border:1px solid #ffcccc;background:#ffebee;border-radius:8px;margin-bottom:6px;"><b>${t.s.nama}</b> - ${t.s.kelas} ${t.s.jk}<br><small>${t.belumBulan.join(" • ")}</small></div>`).join("") : `<p style="color:green;">✅ Semua santri lunas pokok (Listrik/Beras/Lauk).</p>`;
+  // Rekap per kelas
+  document.getElementById('rekapKeuanganKelas').innerHTML = KELAS.map(k=>{
+    const list=santriList.filter(s=>s.kelas===k); let total=0; list.forEach(s=>{ Object.values(s.bayar||{}).forEach(d=>{ if(adaCeklis(d)) total+=hitungTotalCeklis(d).t; }); });
+    return `<div style="padding:8px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;"><b>${k}</b><span>${list.length} santri • ${fmtRp(total)}</span></div>`;
+  }).join("");
+}
+// ===== JADWAL SHOLAT =====
+async function loadJadwalSholat(){
+  document.getElementById('tglBeranda').innerText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const cadangan=[{nama:'Subuh',jam:'04:12'},{nama:'Dzuhur',jam:'11:48'},{nama:'Ashar',jam:'15:12'},{nama:'Maghrib',jam:'18:02'},{nama:'Isya',jam:'19:15'}];
+  function tampilkan(list){
+    const now=new Date(); const nowMenit=now.getHours()*60+now.getMinutes(); let berikutnya=list[0], selisih=9999;
+    list.forEach(s=>{ const [h,m]=s.jam.split(':').map(Number); let d=h*60+m-nowMenit; if(d<0)d+=1440; if(d<selisih){selisih=d;berikutnya=s;} });
+    document.getElementById('jadwalSholat').innerHTML=list.map(s=>{ const aktif=s.nama===berikutnya.nama; return `<div style="background:${aktif?'#0a6b2e':'#f5f5f5'};color:${aktif?'#fff':'#333'};padding:8px 2px;border-radius:10px;"><small>${s.nama}</small><br><b>${s.jam}</b>${aktif?'<br><small>Berikutnya</small>':''}</div>`; }).join("");
+    document.getElementById('sholatBerikutnya').innerText=`⏰ ${berikutnya.nama} dalam ${Math.floor(selisih/60)} jam ${selisih%60} menit lagi`;
+  }
+  tampilkan(cadangan);
+  try{ const res=await fetch(`https://api.aladhan.com/v1/timingsByCoordinates/${new Date().toISOString().slice(0,10)}?latitude=-7.48&longitude=107.31&method=20`); const json=await res.json(); const t=json.data.timings; tampilkan([{nama:'Subuh',jam:t.Fajr.slice(0,5)},{nama:'Dzuhur',jam:t.Dhuhr.slice(0,5)},{nama:'Ashar',jam:t.Asr.slice(0,5)},{nama:'Maghrib',jam:t.Maghrib.slice(0,5)},{nama:'Isya',jam:t.Isha.slice(0,5)}]); }catch(e){}
+}
+loadJadwalSholat(); setInterval(loadJadwalSholat,60000);
+// ===== DATA DARI SHEET =====
+async function loadData(){
+  try{ const res=await fetch(API_URL+"?action=getData"); const json=await res.json(); if(json.ok){ santriList=json.santri; document.getElementById('statusSync').innerHTML="✅ Tersambung - "+santriList.length+" Santri"; document.getElementById('statusSync').style.background="#e8f5e9"; } else throw new Error('gagal'); }catch(e){ document.getElementById('statusSync').innerHTML="⚠️ Belum tersambung. Cek API_URL / Deploy Apps Script"; }
+  renderInfoNama(); renderBulanAtas(); renderRekap(); renderBeranda(); renderDatabase(); if(jajanIdx>=0) renderJajan(); renderTazali();
+}
+async function apiPost(p){ const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(p)}); return await r.json(); }
+function pilihKelasAtas(k){ kelasAtas=k; namaAtasIdx=-1; document.getElementById('cariNama').value=""; renderInfoNama(); renderBulanAtas(); }
+function pilihJKAtas(jk){ jkAtas=jk; namaAtasIdx=-1; document.getElementById('cariNama').value=""; renderInfoNama(); renderBulanAtas(); }
+function renderInfoNama(){ const list=santriList.filter(s=>s.kelas===kelasAtas && s.jk===jkAtas); document.getElementById('infoJumlahNama').innerText=`(${list.length} santri)`; const box=document.getElementById('namaTerpilihBox'); if(namaAtasIdx>=0){ const s=santriList[namaAtasIdx]; box.style.display="block"; box.innerHTML=`Terpilih: ${s.nama} - ${s.kelas} ${s.jk}`; } else box.style.display="none"; }
+function toggleDropdownNama(){ const el=document.getElementById('listNamaDropdown'); if(el.classList.contains('open')){ el.classList.remove('open'); return; } const inp=document.getElementById('cariNama'); inp.removeAttribute('readonly'); inp.focus(); inp.select(); renderDropdownNama(); el.classList.add('open'); }
+function renderDropdownNama(){ const cari=document.getElementById('cariNama').value.trim().toLowerCase(); let list=santriList.filter(s=>s.kelas===kelasAtas && s.jk===jkAtas); if(cari) list=list.filter(s=>s.nama.toLowerCase().includes(cari)); const el=document.getElementById('listNamaDropdown'); if(!list.length){ el.innerHTML=`<div class="item-nama">Tidak ada nama.</div>`; return; } el.innerHTML=list.map(s=>{ const idx=santriList.indexOf(s); return `<div class="item-nama" onclick="pilihNamaAtas(${idx})">${s.nama}</div>`; }).join(""); }
+function pilihNamaAtas(idx){ namaAtasIdx=idx; const s=santriList[idx]; const inp=document.getElementById('cariNama'); inp.value=s.nama; inp.setAttribute('readonly','readonly'); document.getElementById('listNamaDropdown').classList.remove('open'); renderInfoNama(); renderBulanAtas(); }
+document.addEventListener('click', e=>{ const dd=document.querySelector('.dropdown-nama'); if(dd && !dd.contains(e.target)) document.getElementById('listNamaDropdown').classList.remove('open'); });
+function renderBulanAtas(){ const tahun=document.getElementById('fTahun').value; const grid=document.getElementById('gridBulanAtas'); grid.innerHTML=""; let s=namaAtasIdx>=0? santriList[namaAtasIdx]:null; BULAN.forEach((b,bi)=>{ let cls="", ket=s?"Belum":"Pilih nama dulu"; if(s){ const d=s.bayar[keyBulan(b,tahun)]; const st=statusPokok(d); if(d && adaCeklis(d)){ if(st.lunas){ cls="lunas"; ket="Lunas"; } else { cls="sebagian"; ket="Belum: "+st.belum.join(", "); } } } grid.innerHTML+=`<div class="kotak-bulan ${cls}" onclick="klikBulanIdx(${bi},'${tahun}')">${b} ${tahun}<small>${ket}</small></div>`; }); document.getElementById('areaSimpanBulan').style.display=namaAtasIdx>=0?"block":"none"; }
+function klikBulanIdx(bi,tahun){ if(namaAtasIdx<0){ alert("Pilih Nama dulu!"); return; } bukaSPP(namaAtasIdx, BULAN[bi], tahun); }
+async function simpanPembayaranBulan(){ if(namaAtasIdx<0) return; const tahun=document.getElementById('fTahun').value; const s=santriList[namaAtasIdx]; document.getElementById('teksSetelahSimpan').innerHTML="⏳ Menyimpan..."; let ok=0; for(const b of BULAN){ const d=s.bayar[keyBulan(b,tahun)]; if(d && adaCeklis(d)){ await apiPost({action:'savePembayaran', idSantri:s.id, nama:s.nama, kelas:s.kelas, jk:s.jk, tahun, bulan:b, listrik:d.listrik||0, berasMode:d.berasMode||'beras', berasLiter:d.berasLiter||0, berasUang:d.berasUang||0, lauk:d.lauk||0, jajan:d.jajan||0, lainCatatan:d.lainCatatan||'', lainRp:d.lainRp||0, cekListrik:!!d.cekListrik, cekBeras:!!d.cekBeras, cekLauk:!!d.cekLauk, cekJajan:!!d.cekJajan, cekLain:!!d.cekLain}); ok++; } } document.getElementById('teksSetelahSimpan').innerHTML=`✅ ${ok} bulan tersimpan.`; renderRekap(); }
+function bukaSPP(idx,bulan,tahun){ sppIdx=idx; sppBulan=bulan; sppTahun=tahun; const s=santriList[idx]; document.getElementById('judulSPP').innerText="SPP "+bulan+" "+tahun+" - "+s.nama; let d=s.bayar[keyBulan(bulan,tahun)]; if(!d){ d={listrik:30000,cekListrik:false,berasMode:'beras',berasLiter:16,berasUang:160000,cekBeras:false,lauk:150000,cekLauk:false,jajan:0,cekJajan:false,lainCatatan:'',lainRp:0,cekLain:false}; s.bayar[keyBulan(bulan,tahun)]=d; } renderSPP(); document.getElementById('modalSPP').classList.add('open'); }
+function renderSPP(){ const d=santriList[sppIdx].bayar[keyBulan(sppBulan,sppTahun)]; let total=0,liter=0; if(d.cekListrik) total+=d.listrik||0; if(d.cekBeras){ if(d.berasMode==='uang') total+=d.berasUang||0; else liter+=d.berasLiter||0; } if(d.cekLauk) total+=d.lauk||0; if(d.cekJajan) total+=d.jajan||0; if(d.cekLain) total+=d.lainRp||0; const cek=(on,k)=>`<div class="ceklis ${on?'on':''}" onclick="toggleCek('${k}')">${on?'✅':''}</div>`; document.getElementById('bodySPP').innerHTML=`<p style="text-align:center;font-weight:bold;">SPP Bulan ${sppBulan} ${sppTahun}</p><div class="row-spp"><div class="lbl">Listrik</div><div class="isi"><input value="${(d.listrik||0).toLocaleString('id-ID')}" oninput="updRp('listrik',this)"></div>${cek(d.cekListrik,'cekListrik')}</div><div class="row-spp"><div class="lbl">Beras</div><div class="isi"><select onchange="pilihBeras(this.value)"><option value="beras" ${d.berasMode==='beras'?'selected':''}>Dengan Beras - ${d.berasLiter} Liter</option><option value="uang" ${d.berasMode==='uang'?'selected':''}>Dengan Uang - Rp. ${(d.berasUang||0).toLocaleString('id-ID')}</option></select><input value="${d.berasMode==='beras'? d.berasLiter : d.berasUang}" oninput="updBeras(this)" style="margin-top:6px;"></div>${cek(d.cekBeras,'cekBeras')}</div><div class="row-spp"><div class="lbl">Lauk Pauk</div><div class="isi"><input value="${(d.lauk||0).toLocaleString('id-ID')}" oninput="updRp('lauk',this)"></div>${cek(d.cekLauk,'cekLauk')}</div><div class="row-spp"><div class="lbl">Uang Jajan</div><div class="isi"><input value="${d.jajan?d.jajan.toLocaleString('id-ID'):''}" oninput="updRp('jajan',this)"></div>${cek(d.cekJajan,'cekJajan')}</div><div class="row-spp"><div class="lbl">Lainnya</div><div class="isi"><input placeholder="Catatan" value="${d.lainCatatan}" oninput="updTeks('lainCatatan',this.value)" style="margin-bottom:6px;"><input value="${d.lainRp?d.lainRp.toLocaleString('id-ID'):''}" oninput="updRp('lainRp',this)"></div>${cek(d.cekLain,'cekLain')}</div><div class="total-box"><b>Total: ${fmtRp(total)}</b>${liter?`<br>+ Beras ${liter} Liter`:''}</div><button class="btn-hijau" onclick="tutupSPP()">SELESAI</button>`; }
+function toggleCek(k){ const d=santriList[sppIdx].bayar[keyBulan(sppBulan,sppTahun)]; d[k]=!d[k]; renderSPP(); renderBulanAtas(); }
+function updRp(k,el){ const d=santriList[sppIdx].bayar[keyBulan(sppBulan,sppTahun)]; d[k]=angkaDariRp(el.value); el.value=d[k]?d[k].toLocaleString('id-ID'):''; renderSPP(); }
+function updTeks(k,v){ const d=santriList[sppIdx].bayar[keyBulan(sppBulan,sppTahun)]; d[k]=v; }
+function pilihBeras(m){ const d=santriList[sppIdx].bayar[keyBulan(sppBulan,sppTahun)]; d.berasMode=m; renderSPP(); }
+function updBeras(el){ const d=santriList[sppIdx].bayar[keyBulan(sppBulan,sppTahun)]; if(d.berasMode==='beras') d.berasLiter=angkaDariRp(el.value); else d.berasUang=angkaDariRp(el.value); }
+function tutupSPP(){ document.getElementById('modalSPP').classList.remove('open'); renderBulanAtas(); renderRekap(); }
+function bukaDatabase(){ pindahHalaman('pageDataSantri'); }
+function tutupDatabase(){}
+function renderDatabase(){ const cari=document.getElementById('cariDB').value.trim().toLowerCase(); let list=santriList.slice(); if(cari) list=list.filter(s=>(s.nama+" "+s.kelas+" "+s.alamat).toLowerCase().includes(cari)); let html=`<p>Menampilkan <b>${list.length}</b> santri</p><div style="overflow-x:auto;"><table><thead><tr><th>No.</th><th>Nama Lengkap</th><th>Tgl Lahir</th><th>Alamat</th><th>Ibu</th><th>Ayah</th><th>Telp</th><th>Kelas</th><th>Jajan</th><th>Edit</th><th>Hapus</th></tr></thead><tbody>`; list.forEach((s,i)=>{ const idx=santriList.indexOf(s); html+=`<tr><td>${i+1}</td><td class="kiri"><b>${s.nama}</b>${terkunci(s)?' 🔒':''}</td><td>${fmtTgl(s.tglLahir)}</td><td class="kiri">${s.alamat||'-'}</td><td class="kiri">${s.namaIbu||'-'}</td><td class="kiri">${s.namaAyah||'-'}</td><td>${s.telp||'-'}</td><td>${s.kelas} ${s.jk}</td><td><button class="btn-jajan" onclick="bukaJajan(${idx})">💰</button></td><td><button class="btn-edit" onclick="bukaEditSantri(${idx})">✏️</button></td><td><button class="btn-hapus" onclick="hapusSantri(${idx})">🗑️</button></td></tr>`; }); html+=`</tbody></table></div>`; document.getElementById('isiDatabase').innerHTML=html; }
+function bukaTambahSantri(){ editIdx=-1; document.getElementById('judulTambah').innerText="Tambah Santri Baru"; ['tNama','tTgl','tAlamat','tIbu','tAyah','tTelp'].forEach(id=>document.getElementById(id).value=""); document.getElementById('modalTambah').classList.add('open'); }
+function bukaEditSantri(idx){ editIdx=idx; const s=santriList[idx]; document.getElementById('judulTambah').innerText="Edit - "+s.nama; document.getElementById('tNama').value=s.nama; document.getElementById('tTgl').value=s.tglLahir||""; document.getElementById('tAlamat').value=s.alamat||""; document.getElementById('tIbu').value=s.namaIbu||""; document.getElementById('tAyah').value=s.namaAyah||""; document.getElementById('tTelp').value=s.telp||""; document.getElementById('tKelas').value=s.kelas; document.getElementById('tJK').value=s.jk; document.getElementById('modalTambah').classList.add('open'); }
+function tutupTambah(){ document.getElementById('modalTambah').classList.remove('open'); }
+async function simpanTambahSantri(){ const nama=document.getElementById('tNama').value.trim(); if(!nama){ alert("Isi Nama dulu!"); return; } const data={ id: editIdx===-1 ? ('S'+Date.now()) : santriList[editIdx].id, nama, tglLahir:document.getElementById('tTgl').value, alamat:document.getElementById('tAlamat').value, namaIbu:document.getElementById('tIbu').value, namaAyah:document.getElementById('tAyah').value, telp:document.getElementById('tTelp').value, kelas:document.getElementById('tKelas').value, jk:document.getElementById('tJK').value }; await apiPost({action:'saveSantri', santri:data}); alert("Tersimpan!"); tutupTambah(); loadData(); }
+async function hapusSantri(idx){ const s=santriList[idx]; if(!confirm("Hapus "+s.nama+" ?")) return; await apiPost({action:'deleteSantri', id:s.id}); loadData(); }
+function pilihKelasBawah(i){ rekapKelasIdx=i; rekapJK="Putera"; rekapDetailIdx=-1; cariBawah=""; renderRekap(); }
+function kembaliKeKelas(){ rekapKelasIdx=-1; rekapDetailIdx=-1; renderRekap(); }
+function pilihJKBawah(jk){ rekapJK=jk; rekapDetailIdx=-1; cariBawah=""; renderRekap(); }
+function pilihNamaSantri(i){ rekapDetailIdx=i; renderRekap(); }
+function kembaliKeDaftar(){ rekapDetailIdx=-1; renderRekap(); }
+function onCariBawah(v){ cariBawah=v; renderRekap(); }
+function renderRekap(){ const area=document.getElementById('areaRekap'); if(rekapKelasIdx===-1){ let html=`<p style="font-size:12px;color:#666;">Klik Kelas Ma'had:</p><div class="grid-kartu">`; KELAS.forEach((k,ki)=>{ const semua=santriList.filter(s=>s.kelas===k); html+=`<div class="kartu" onclick="pilihKelasBawah(${ki})"><b>${k}</b><small>${semua.length} Santri</small></div>`; }); html+=`</div>`; area.innerHTML=html; return; } const namaKelas=KELAS[rekapKelasIdx]; if(rekapDetailIdx===-1){ let listAll=santriList.filter(s=>s.kelas===namaKelas && s.jk===rekapJK); let list=listAll; if(cariBawah.trim()) list=listAll.filter(s=>s.nama.toLowerCase().includes(cariBawah.trim().toLowerCase())); let html=`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><button onclick="kembaliKeKelas()" style="padding:6px 12px;border-radius:20px;border:1px solid #0a6b2e;background:#fff;color:#0a6b2e;font-weight:bold;cursor:pointer;">← Kembali</button><button class="btn-download-all" onclick="downloadPDFKelas()">Download Semua - PDF</button></div><h3 style="border:none;">Daftar Santri - ${namaKelas} (${listAll.length} ${rekapJK})</h3><div class="tab-filter"><button class="${rekapJK==='Putera'?'aktif':''}" onclick="pilihJKBawah('Putera')">Putera</button><button class="${rekapJK==='Puteri'?'aktif':''}" onclick="pilihJKBawah('Puteri')">Puteri</button></div><input placeholder="🔍 Cari nama santri..." value="${cariBawah}" oninput="onCariBawah(this.value)"><p style="font-size:12px;color:#666;">Menampilkan ${list.length} santri</p>`; if(!list.length){ html+=`<p style="text-align:center;color:#999;">Tidak ada santri.</p>`; area.innerHTML=html; return; } html+=`<div style="background:#fff;border:1px solid #ddd;border-radius:8px;">`; list.forEach((s,no)=>{ const idx=santriList.indexOf(s); let total=0,liter=0,jml=0,sudah=false; Object.values(s.bayar||{}).forEach(d=>{ if(adaCeklis(d)){ sudah=true; const h=hitungTotalCeklis(d); total+=h.t; liter+=h.liter; if(statusPokok(d).lunas) jml++; } }); const saldoJ=getJajanSantri(s).reduce((a,j)=>a+(j.masuk||0)-(j.keluar||0),0); html+=`<div class="row-nama-bawah"><div><b>${no+1}. <span style="color:#0a6b2e;cursor:pointer;text-decoration:underline;" onclick="pilihNamaSantri(${idx})">${s.nama}</span></b><br><small>${sudah? jml+" Bulan Lunas • "+fmtRp(total):"Belum Bayar"} • 💰 Sisa Jajan: ${fmtRp(saldoJ)} • 🎯 Hari ini: ${fmtRp(jajanHariIni(s))}/${fmtRp(getTarget(s))}${terkunci(s)?' 🔒':''}</small></div><div class="aksi-kanan"><button class="btn-jajan" onclick="bukaJajan(${idx})">💰</button><button class="btn-edit" onclick="bukaEditSantri(${idx})">✏️</button><button class="btn-hapus" onclick="hapusSantri(${idx})">🗑️</button></div></div>`; }); html+=`</div>`; area.innerHTML=html; return; } const s=santriList[rekapDetailIdx]; let totalSemua=0,totalLiter=0,rows=""; Object.keys(s.bayar||{}).forEach(k=>{ const d=s.bayar[k]; if(!adaCeklis(d)) return; const h=hitungTotalCeklis(d); totalSemua+=h.t; totalLiter+=h.liter; rows+=`<tr><td><b>${k}</b></td><td>${statusPokok(d).lunas?'Lunas':'Belum: '+statusPokok(d).belum.join(", ")}</td><td>${d.cekListrik?fmtRp(d.listrik):'-'}</td><td>${d.cekBeras?(d.berasMode==='beras'?d.berasLiter+' Liter':fmtRp(d.berasUang)):'-'}</td><td>${d.cekLauk?fmtRp(d.lauk):'-'}</td><td>${d.cekJajan?fmtRp(d.jajan):'-'}</td><td>${d.cekLain?(d.lainCatatan||'-')+' '+fmtRp(d.lainRp):'-'}</td><td><b>${fmtRp(h.t)}</b></td></tr>`; }); if(!rows) rows=`<tr><td colspan="8">Belum ada pembayaran.</td></tr>`; const saldoJD=getJajanSantri(s).reduce((a,j)=>a+(j.masuk||0)-(j.keluar||0),0); area.innerHTML=`<button onclick="kembaliKeDaftar()" style="padding:6px 12px;border-radius:20px;border:1px solid #0a6b2e;background:#fff;color:#0a6b2e;font-weight:bold;cursor:pointer;">← Kembali</button><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;"><div style="background:#e8f5e9;padding:10px;border-radius:8px;flex:1;"><b>${s.nama}</b> - ${s.kelas} ${s.jk}<br><b>Total SPP: ${fmtRp(totalSemua)}</b>${totalLiter?` + ${totalLiter} Liter`:''} • 💰 Sisa Jajan: ${fmtRp(saldoJD)} • 🎯 Target/Hari: ${fmtRp(getTarget(s))}${terkunci(s)?' 🔒':''}<br><small>${fmtTgl(s.tglLahir)} | ${s.alamat||'-'} | Ibu: ${s.namaIbu||'-'} | Ayah: ${s.namaAyah||'-'} | ${s.telp||'-'}</small></div><div style="display:flex;gap:6px;"><button class="btn-jajan" style="width:44px;height:44px;" onclick="bukaJajan(${rekapDetailIdx})">💰</button><button class="btn-edit" style="width:44px;height:44px;" onclick="bukaEditSantri(${rekapDetailIdx})">✏️</button><button class="btn-hapus" style="width:44px;height:44px;" onclick="hapusSantri(${rekapDetailIdx})">🗑️</button><button class="btn-download" onclick="downloadPDFSantri(${rekapDetailIdx})">📥 PDF</button></div></div><table><thead><tr><th>Bulan</th><th>Status</th><th>Listrik</th><th>Beras</th><th>Lauk</th><th>Jajan</th><th>Lainnya</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>`; }
+// ===== JAJAN =====
+function renderRekapJajanHariIni(){
+  let html=`<table><thead><tr><th>Nama</th><th>Kelas</th><th>Target</th><th>Hari Ini</th><th>Sisa</th><th>Status</th><th>Aksi</th></tr></thead><tbody>`;
+  santriList.forEach(s=>{ const h=jajanHariIni(s); const t=getTarget(s); const sisa=t-h; const status=sisa<=0?`<b style="color:red;">🔒 TERKUNCI</b>`:sisa<t*0.3?`<b style="color:#ef6c00;">⚠️ Hampir Habis</b>`:`<b style="color:green;">✅ Aman</b>`; html+=`<tr><td class="kiri"><b>${s.nama}</b></td><td>${s.kelas} ${s.jk}</td><td>${fmtRp(t)}</td><td>${fmtRp(h)}</td><td>${fmtRp(sisa)}</td><td>${status}</td><td><button class="btn-jajan" onclick="bukaJajan(${santriList.indexOf(s)})">💰</button></td></tr>`; });
+  html+=`</tbody></table>`; document.getElementById('rekapJajanHariIni').innerHTML=html;
+}
+function bukaJajan(idx){ jajanIdx=idx; jajanTerbuka=false; const s=santriList[idx]; document.getElementById('judulJajan').innerText="💰 Uang Jajan - "+s.nama; document.getElementById('jTgl').value=tglHariIni(); document.getElementById('jKet').value=""; document.getElementById('jMasuk').value=""; document.getElementById('jKeluar').value=""; renderJajan(); document.getElementById('modalJajan').classList.add('open'); }
+function tutupJajan(){ document.getElementById('modalJajan').classList.remove('open'); jajanIdx=-1; jajanTerbuka=false; renderRekap(); renderBeranda(); renderRekapJajanHariIni(); }
+function bukaKunciJajan(){ if(!confirm("⚠️ Buka kunci jajan hari ini? Hanya pengelola.")) return; jajanTerbuka=true; renderJajan(); }
+function renderJajan(){ if(jajanIdx<0) return; const s=santriList[jajanIdx]; const list=[...getJajanSantri(s)].sort((a,b)=>(b.tanggal||"").localeCompare(a.tanggal||"")); let masuk=0,keluar=0; list.forEach(j=>{ masuk+=j.masuk||0; keluar+=j.keluar||0; }); const saldo=masuk-keluar; const target=getTarget(s); const hariIni=jajanHariIni(s); const sisaTarget=target-hariIni; const persen=Math.min(100,Math.round(hariIni/target*100)); const isLock=terkunci(s); const warna=sisaTarget<=0?"#d32f2f":"#0a6b2e"; const pesan=isLock?`🔒 TERKUNCI - Target hari ini sudah habis!`:`✅ Masih bisa jajan ${fmtRp(sisaTarget)} hari ini`;
+  document.getElementById('infoSaldoJajan').innerHTML=`<b>${s.nama} - ${s.kelas} ${s.jk}</b><br>Total Masuk: <b style="color:green;">${fmtRp(masuk)}</b> • Total Keluar: <b style="color:red;">${fmtRp(keluar)}</b><br><span style="font-size:18px;">💰 SISA SALDO: <b>${fmtRp(saldo)}</b></span>`;
+  document.getElementById('infoTargetJajan').innerHTML=`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"><b>🎯 Target Jajan Per Hari</b><div style="display:flex;gap:6px;"><input id="inputTarget" type="number" value="${target}" style="width:110px;padding:6px;"> <button onclick="simpanTarget()" style="background:#1565c0;color:#fff;border:none;padding:7px 10px;border-radius:6px;font-weight:bold;cursor:pointer;">Simpan</button></div></div><p style="margin:8px 0 2px;">Hari ini sudah dipakai: <b>${fmtRp(hariIni)}</b> dari target <b>${fmtRp(target)}</b></p><div class="progress"><div style="width:${persen}%;background:${warna};"></div></div><p style="margin:2px 0;color:${warna};font-weight:bold;">${pesan} (${persen}%)</p><small>Target reset otomatis besok.</small>`;
+  document.getElementById('boxKunciJajan').innerHTML=isLock?`<div class="box-kunci">🔒 JAJAN HARI INI TERKUNCI<br><small>Sudah mencapai target ${fmtRp(target)}. Besok terbuka lagi.</small><button class="btn-hijau" style="background:#d32f2f;" onclick="bukaKunciJajan()">🔓 BUKA KUNCI OLEH PENGELOLA</button></div>`:(jajanTerbuka?`<div style="background:#e8f5e9;border:2px solid #0a6b2e;padding:8px;border-radius:8px;text-align:center;color:#0a6b2e;font-weight:bold;margin-bottom:10px;">🔓 Dibuka oleh pengelola</div>`:"");
+  document.getElementById('jKeluar').disabled=isLock; document.getElementById('btnSimpanJajan').innerText=isLock?"🔒 TERKUNCI - BUKA KUNCI DULU":"➕ TAMBAH KE BUKU JAJAN";
+  let html=`<table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Masuk</th><th>Keluar</th><th>Hapus</th></tr></thead><tbody>`; if(!list.length) html+=`<tr><td colspan="5">Belum ada catatan jajan.</td></tr>`; list.forEach(j=>{ html+=`<tr><td>${fmtTgl(j.tanggal)}</td><td class="kiri">${j.ket||"-"}</td><td style="color:green;">${j.masuk?fmtRp(j.masuk):"-"}</td><td style="color:red;">${j.keluar?fmtRp(j.keluar):"-"}</td><td><button class="btn-hapus" onclick="hapusJajan('${j.id}')">🗑️</button></td></tr>`; }); html+=`</tbody></table>`; document.getElementById('isiJajan').innerHTML=html; }
+function simpanTarget(){ if(jajanIdx<0) return; const s=santriList[jajanIdx]; const t=parseInt(document.getElementById('inputTarget').value)||0; if(t<=0){ alert("Isi target yang benar!"); return; } targetList[s.id]=t; localStorage.setItem('targetJajan', JSON.stringify(targetList)); alert("Target tersimpan: "+fmtRp(t)+" / hari"); renderJajan(); renderRekap(); }
+function simpanJajan(){ if(jajanIdx<0) return; const s=santriList[jajanIdx]; const tgl=document.getElementById('jTgl').value; const ket=document.getElementById('jKet').value.trim(); const masuk=parseInt(document.getElementById('jMasuk').value)||0; const keluar=parseInt(document.getElementById('jKeluar').value)||0; if(!tgl){ alert("Pilih tanggal dulu!"); return; } if(!masuk && !keluar){ alert("Isi Uang Masuk atau Uang Keluar!"); return; } if(keluar>0 && tgl===tglHariIni() && terkunci(s) && !jajanTerbuka){ alert("🔒 Jajan hari ini terkunci!"); return; } if(keluar>0 && tgl===tglHariIni() && !jajanTerbuka){ const hariIni=jajanHariIni(s); const target=getTarget(s); if(hariIni+keluar>target){ if(!confirm(`⚠️ Jajan hari ini akan jadi ${fmtRp(hariIni+keluar)}, MELEBIHI target ${fmtRp(target)}! Tetap simpan?`)) return; } } jajanList.push({id:'J'+Date.now(), idSantri:s.id, tanggal:tgl, ket:ket||(masuk?"Penerimaan uang jajan":"Pemakaian uang jajan"), masuk, keluar}); localStorage.setItem('jajanHarian', JSON.stringify(jajanList)); document.getElementById('jKet').value=""; document.getElementById('jMasuk').value=""; document.getElementById('jKeluar').value=""; renderJajan(); renderBeranda(); renderRekapJajanHariIni(); }
+function hapusJajan(id){ if(!confirm("Hapus catatan jajan ini?")) return; jajanList=jajanList.filter(j=>j.id!==id); localStorage.setItem('jajanHarian', JSON.stringify(jajanList)); renderJajan(); renderBeranda(); }
+// ===== TAZALI =====
+function renderTazali(){
+  const sel=document.getElementById('tazaliSantri'); if(!sel) return;
+  const cur=sel.value; sel.innerHTML=santriList.map((s,i)=>`<option value="${i}">${s.nama} - ${s.kelas} ${s.jk}</option>`).join(""); if(cur) sel.value=cur;
+  const idx=parseInt(sel.value||0); const s=santriList[idx]; if(!s) return;
+  const list=tazaliList.filter(z=>z.idSantri===s.id); const total=list.reduce((a,z)=>a+(z.nominal||0),0);
+  document.getElementById('infoTazali').innerHTML=`<b>${s.nama}</b> - Wali: ${s.namaAyah||'-'} / ${s.namaIbu||'-'}<br>Total Tabungan Tazali: <b style="font-size:18px;color:#0a6b2e;">${fmtRp(total)}</b><br><small>${list.length} kali setoran</small>`;
+  document.getElementById('listTazali').innerHTML=list.length?`<table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Nominal</th><th>Hapus</th></tr></thead><tbody>${list.map(z=>`<tr><td>${fmtTgl(z.tanggal)}</td><td class="kiri">${z.ket}</td><td>${fmtRp(z.nominal)}</td><td><button class="btn-hapus" onclick="hapusTazali('${z.id}')">🗑️</button></td></tr>`).join("")}</tbody></table>`:`<p>Belum ada tabungan.</p>`;
+  let rekap=`<table><thead><tr><th>Nama Santri</th><th>Wali</th><th>Total Tabungan</th><th>Aksi</th></tr></thead><tbody>`; santriList.forEach((ss,ii)=>{ const tt=tazaliList.filter(z=>z.idSantri===ss.id).reduce((a,z)=>a+(z.nominal||0),0); if(tt>0) rekap+=`<tr><td class="kiri"><b>${ss.nama}</b></td><td>${ss.namaAyah||ss.namaIbu||'-'}</td><td><b>${fmtRp(tt)}</b></td><td><button class="btn-jajan" onclick="document.getElementById('tazaliSantri').value=${ii};renderTazali()">👁️</button></td></tr>`; }); rekap+=`</tbody></table>`; document.getElementById('rekapTazaliSemua').innerHTML=rekap;
+}
+function simpanTazali(){ const idx=parseInt(document.getElementById('tazaliSantri').value||0); const s=santriList[idx]; const nominal=parseInt(document.getElementById('tazaliNominal').value)||0; const ket=document.getElementById('tazaliKet').value.trim()||'Setoran tabungan Tazali'; if(!s||!nominal){ alert("Pilih santri & isi nominal!"); return; } tazaliList.push({id:'Z'+Date.now(), idSantri:s.id, tanggal:tglHariIni(), ket, nominal}); localStorage.setItem('tazaliWali', JSON.stringify(tazaliList)); document.getElementById('tazaliNominal').value=""; document.getElementById('tazaliKet').value=""; renderTazali(); renderBeranda(); alert("Tabungan Tazali tersimpan: "+fmtRp(nominal)); }
+function hapusTazali(id){ if(!confirm("Hapus setoran ini?")) return; tazaliList=tazaliList.filter(z=>z.id!==id); localStorage.setItem('tazaliWali', JSON.stringify(tazaliList)); renderTazali(); renderBeranda(); }
+// ===== PDF =====
+function buatIsiPDFSantri(s){ let total=0,liter=0,rows=""; Object.keys(s.bayar||{}).sort().forEach(k=>{ const d=s.bayar[k]; if(!adaCeklis(d)) return; const h=hitungTotalCeklis(d); total+=h.t; liter+=h.liter; const st=statusPokok(d); rows+=`<tr><td>${k}</td><td>${st.lunas?'LUNAS':'Belum: '+st.belum.join(", ")}</td><td>${d.cekListrik?fmtRp(d.listrik):'-'}</td><td>${d.cekBeras?(d.berasMode==='beras'?d.berasLiter+' Liter':fmtRp(d.berasUang)):'-'}</td><td>${d.cekLauk?fmtRp(d.lauk):'-'}</td><td>${d.cekJajan?fmtRp(d.jajan):'-'}</td><td>${d.cekLain?(d.lainCatatan||'-')+' '+fmtRp(d.lainRp):'-'}</td><td><b>${fmtRp(h.t)}</b></td></tr>`; }); if(!rows) rows=`<tr><td colspan="8" style="text-align:center;">Belum ada pembayaran.</td></tr>`; return `<div style="text-align:center;"><h2>INFAQ BULANAN<br>MA'HAD RAUDHATUL ISLAM ATTOHIRIYAH</h2><p>Kp. Simpang Jambe Rt.001/Rw.002 Desa Sukapura Kec. Cidaun Kab. Cianjur 43275</p><hr><h3>BUKTI PEMBAYARAN SANTRI</h3><p>Nama: <b>${s.nama}</b> | Kelas: <b>${s.kelas}</b> | Santri: <b>${s.jk}</b><br>Tgl Lahir: ${fmtTgl(s.tglLahir)} | Alamat: ${s.alamat||"-"} | Ibu: ${s.namaIbu||"-"} | Ayah: ${s.namaAyah||"-"} | Telp: ${s.telp||"-"}</p></div><table border="1" cellpadding="8" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr><th>Bulan</th><th>Status</th><th>Listrik</th><th>Beras</th><th>Lauk</th><th>Jajan</th><th>Lainnya</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table><p style="text-align:right;"><b>Total: ${fmtRp(total)}</b>${liter?` + ${liter} Liter`:''}</p><br><br><table style="width:100%;font-size:12px;"><tr><td style="border:none;">Orang Tua / Wali<br><br><br>( .................... )</td><td style="border:none;text-align:right;">Bendahara Ma'had<br><br><br>( .................... )</td></tr></table>`; }
+function downloadPDFSantri(idx){ document.getElementById('printArea').innerHTML=buatIsiPDFSantri(santriList[idx]); document.title="Bukti - "+santriList[idx].nama; window.print(); }
+function downloadPDFKelas(){ const namaKelas=KELAS[rekapKelasIdx]; const list=santriList.filter(s=>s.kelas===namaKelas && s.jk===rekapJK); let html=`<div style="text-align:center;"><h2>INFAQ BULANAN<br>MA'HAD RAUDHATUL ISLAM ATTOHIRIYAH</h2><hr><h3>REKAPITULASI KELAS ${namaKelas} ${rekapJK}</h3></div>`; list.forEach(s=>{ html+=buatIsiPDFSantri(s)+`<div style="page-break-after:always;"></div>`; }); document.getElementById('printArea').innerHTML=html; window.print(); }
+function downloadPDFDatabase(){ let rows=""; santriList.forEach((s,i)=>{ rows+=`<tr><td>${i+1}</td><td>${s.nama}</td><td>${fmtTgl(s.tglLahir)}</td><td>${s.alamat||"-"}</td><td>${s.namaIbu||"-"}</td><td>${s.namaAyah||"-"}</td><td>${s.telp||"-"}</td><td>${s.kelas} ${s.jk}</td></tr>`; }); document.getElementById('printArea').innerHTML=`<div style="text-align:center;"><h2>DATABASE SANTRI<br>MA'HAD RAUDHATUL ISLAM ATTOHIRIYAH</h2><p>Total: ${santriList.length} Santri</p></div><table border="1" cellpadding="6" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:11px;"><thead><tr><th>No.</th><th>Nama</th><th>Tgl Lahir</th><th>Alamat</th><th>Ibu</th><th>Ayah</th><th>Telp</th><th>Kelas</th></tr></thead><tbody>${rows}</tbody></table>`; window.print(); }
+function downloadPDFTazali(){ let rows=""; let total=0; santriList.forEach((s,i)=>{ const tt=tazaliList.filter(z=>z.idSantri===s.id).reduce((a,z)=>a+(z.nominal||0),0); if(tt>0){ total+=tt; rows+=`<tr><td>${i+1}</td><td>${s.nama}</td><td>${s.kelas} ${s.jk}</td><td>${s.namaAyah||s.namaIbu||'-'}</td><td><b>${fmtRp(tt)}</b></td></tr>`; } }); if(!rows) rows=`<tr><td colspan="5">Belum ada tabungan Tazali.</td></tr>`; document.getElementById('printArea').innerHTML=`<div style="text-align:center;"><h2>REKAP TAZALI<br>MA'HAD RAUDHATUL ISLAM ATTOHIRIYAH</h2><p>Tabungan Ziarah Wali • Total: <b>${fmtRp(total)}</b></p></div><table border="1" cellpadding="8" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr><th>No.</th><th>Nama Santri</th><th>Kelas</th><th>Wali</th><th>Total Tabungan</th></tr></thead><tbody>${rows}</tbody></table>`; window.print(); }
+document.getElementById('fTahun').value="2026";
+if(sessionStorage.getItem('loginAdmin')!=='1'){ pindahHalaman('pageBeranda'); } else { pindahHalaman('pageBeranda'); }
+loadData();
+</script>
+</body>
+</html>
