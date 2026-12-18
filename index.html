@@ -36,7 +36,7 @@ table{width:100%;border-collapse:collapse;background:#fff;margin-top:10px;font-s
 .menu-beranda .ic{font-size:28px;background:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto}
 .menu-beranda b{display:block;font-size:13px;margin-top:8px}.menu-beranda small{font-size:11px;opacity:.9}
 .c-biru{background:#1565c0}.c-hijau{background:#0a6b2e}.c-oranye{background:#ef6c00}.c-coklat{background:#5d4037}.c-ungu{background:#6a1b9a}.c-pink{background:#d62976}
-.jam-live{background:#0a6b2e;color:#fff;padding:10px;border-radius:10px;text-align:center;margin-top:10px}.jam-live b{font-size:20px}
+.jam-live{background:#0a6b2e;color:#fff;padding:10px;border-radius:10px;text-align:center;margin-top:10px}.jam-live b{font-size:18px}
 .progress{height:14px;background:#e0e0e0;border-radius:10px;overflow:hidden;margin:6px 0}.progress div{height:100%}
 .box-kunci{background:#ffebee;border:2px solid #d32f2f;padding:10px;border-radius:8px;text-align:center;color:#d32f2f;font-weight:bold;margin-bottom:10px}
 #pageLogin{position:fixed;inset:0;background:linear-gradient(180deg,#0a6b2e,#0e8a3e);z-index:200;display:flex;justify-content:center;align-items:center;padding:16px}#pageLogin.sembunyi{display:none}
@@ -48,7 +48,7 @@ table{width:100%;border-collapse:collapse;background:#fff;margin-top:10px;font-s
 </head>
 <body>
 <div id="pageLogin"><div class="login-card">
-<img src="logo.png" onerror="this.style.display='none'" style="width:90px;height:90px;border-radius:50%;border:3px solid #d4af37;object-fit:cover;">
+<img src="logo.png" onerror="this.style.display='none'" style="width:90px;height:90px;object-fit:cover;">
 <h2 style="margin:10px 0 2px;color:#0a6b2e;font-size:18px;">MA'HAD RAUDHATUL ISLAM<br>ATTOHIRIYAH</h2><p style="font-size:12px;color:#666;margin:0;">Cidaun, Cianjur Selatan • Login Admin</p>
 <div style="text-align:left;margin-top:16px;"><label>Username</label><input id="loginUser" placeholder="Masukkan username"><label style="margin-top:10px;">Password</label><input id="loginPass" type="password" placeholder="Masukkan password"></div>
 <div id="loginError" style="display:none;background:#ffebee;color:#d32f2f;padding:8px;border-radius:8px;font-size:12px;font-weight:bold;margin-top:10px;">❌ Username / Password salah!</div>
@@ -56,14 +56,13 @@ table{width:100%;border-collapse:collapse;background:#fff;margin-top:10px;font-s
 <p style="font-size:11px;color:#999;margin-top:12px;">Username: <b>admin</b> • Password: <b>admin</b></p>
 </div></div>
 
-<!-- BERANDA -->
 <div id="pageBeranda" class="halaman">
 <div class="header"><div style="display:flex;gap:10px;align-items:center;text-align:left;">
-<img src="logo.png" style="width:64px;height:64px;border-radius:50%;border:3px solid #d4af37;object-fit:cover;">
+<img src="logo.png" style="width:64px;height:64px;object-fit:cover;">
 <div style="flex:1;"><h2 style="font-size:15px;">MA'HAD RAUDHATUL ISLAM ATTOHIRIYAH</h2><p>Kp. Simpang Jambe Rt.001/Rw.002 Desa Sukapura Kec. Cidaun Kab. Cianjur 43275</p></div>
 <button class="btn-logout" onclick="doLogout()">Keluar</button></div></div>
 <div id="statusSync">⏳ Menghubungkan ke Google Sheet...</div>
-<div class="jam-live"><div id="tglLive">-</div><b id="jamLive">--:--:--</b><div style="font-size:11px;">Cidaun, Cianjur Selatan • WIB</div></div>
+<div class="jam-live"><div id="tglLive">-</div><b id="jamLive">Sekarang Jam: --:-- WIB</b></div>
 <h3 style="margin:14px 0 2px;">Menu Utama</h3>
 <div class="grid-beranda">
 <div class="menu-beranda c-biru" onclick="pindahHalaman('pageDataSantri')"><div class="ic">👥</div><b>Data Santri</b><small id="statSantriMenu">0 santri</small></div>
@@ -73,12 +72,6 @@ table{width:100%;border-collapse:collapse;background:#fff;margin-top:10px;font-s
 <div class="menu-beranda c-ungu" onclick="pindahHalaman('pageLaporan')"><div class="ic">📊</div><b>Laporan</b><small>Rekap & PDF</small></div>
 <div class="menu-beranda c-pink" onclick="window.open('https://www.instagram.com/raudhatulislam.cianjur?hvrq=OHN6MWM4NGF4aTd2','_blank')"><div class="ic">📷</div><b>Instagram</b><small>@raudhatulislam</small></div>
 </div>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;">
-<div class="box" style="text-align:center;margin:0;"><b id="statTotalSantri" style="font-size:16px;">0</b><br><small>Total Santri</small></div>
-<div class="box" style="text-align:center;margin:0;"><b id="statJajanHariIni" style="font-size:12px;color:#ef6c00;">Rp. 0</b><br><small>Jajan Hari Ini</small></div>
-<div class="box" style="text-align:center;margin:0;"><b id="statTazali" style="font-size:12px;color:#5d4037;">Rp. 0</b><br><small>Total Tazali</small></div>
-</div>
-<div class="box"><h3>⚠️ Perhatian Jajan Hari Ini</h3><div id="listJajanBermasalah">Memuat...</div></div>
 <div class="box"><div style="display:flex;justify-content:space-between;"><b>🕌 Jadwal Sholat</b><span style="background:#e8f5e9;color:#0a6b2e;padding:4px 10px;border-radius:20px;font-size:11px;">● Hari ini</span></div>
 <div style="font-size:11px;color:#888;">Cianjur Selatan • <span id="tglBeranda"></span></div>
 <div id="jadwalSholat" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px;text-align:center;"><div>Memuat...</div></div>
@@ -86,13 +79,11 @@ table{width:100%;border-collapse:collapse;background:#fff;margin-top:10px;font-s
 <div style="text-align:center;margin:14px 0;font-size:13px;color:#d62976;font-weight:bold;cursor:pointer;" onclick="window.open('https://www.instagram.com/raudhatulislam.cianjur?hvrq=OHN6MWM4NGF4aTd2','_blank')">📷 @raudhatulislam.cianjur</div>
 </div>
 
-<!-- DATA SANTRI -->
 <div id="pageDataSantri" class="halaman">
 <button class="btn-kembali" onclick="pindahHalaman('pageBeranda')">← Beranda</button>
 <div class="box"><h3>👥 Data Santri - Database</h3><input id="cariDB" placeholder="🔍 Cari nama / kelas / alamat..." oninput="renderDatabase()" style="margin-bottom:8px;"><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn-tambah" onclick="bukaTambahSantri()">➕ Tambah Santri</button><button class="btn-download" onclick="downloadPDFDatabase()">📥 Download Database PDF</button></div><div id="isiDatabase"></div></div>
 <div class="box"><h3>DAFTAR SANTRI PER KELAS</h3><div id="areaRekap"></div></div>
 </div>
-<!-- SPP -->
 <div id="pageSPP" class="halaman">
 <button class="btn-kembali" onclick="pindahHalaman('pageBeranda')">← Beranda</button>
 <div class="box"><h3>💰 Input Pembayaran Bulanan Santri (SPP)</h3>
@@ -104,11 +95,8 @@ table{width:100%;border-collapse:collapse;background:#fff;margin-top:10px;font-s
 <div class="tahun-box"><label>4. Pilih Tahun Pembayaran</label><select id="fTahun" onchange="renderBulanAtas()"><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select><div class="grid-bulan" id="gridBulanAtas"></div>
 <div id="areaSimpanBulan" style="display:none;"><button class="btn-hijau" onclick="simpanPembayaranBulan()">SIMPAN KE GOOGLE SHEET</button><div id="teksSetelahSimpan" style="text-align:center;font-size:13px;margin-top:8px;"></div></div></div>
 </div></div>
-<!-- JAJAN -->
 <div id="pageJajan" class="halaman"><button class="btn-kembali" onclick="pindahHalaman('pageBeranda')">← Beranda</button><div class="box"><h3>🛒 Uang Jajan Santri</h3><p style="font-size:12px;">Merah = lewat target / terkunci. Klik 💰 untuk detail.</p><div id="rekapJajanHariIni"></div></div></div>
-<!-- TAZALI -->
 <div id="pageTazali" class="halaman"><button class="btn-kembali" onclick="pindahHalaman('pageBeranda')">← Beranda</button><div class="box"><h3>🕋 Tazali - Tabungan Ziarah Wali</h3><label>1. Pilih Santri / Wali</label><select id="tazaliSantri" onchange="renderTazali()"></select><div id="infoTazali" style="background:#e8f5e9;padding:12px;border-radius:8px;margin-top:10px;text-align:center;"></div><label style="margin-top:10px;">2. Nominal Setoran</label><input id="tazaliNominal" type="number" placeholder="Contoh: 50000"><label style="margin-top:8px;">Keterangan</label><input id="tazaliKet" placeholder="Contoh: Setoran Desember"><button class="btn-hijau" onclick="simpanTazali()">➕ TAMBAH TABUNGAN TAZALI</button><h3 style="margin-top:16px;">Riwayat</h3><div id="listTazali"></div><h3 style="margin-top:16px;">Rekap Semua Wali</h3><div id="rekapTazaliSemua"></div></div></div>
-<!-- LAPORAN -->
 <div id="pageLaporan" class="halaman"><button class="btn-kembali" onclick="pindahHalaman('pageBeranda')">← Beranda</button><div class="box"><h3>📊 Laporan & Download PDF</h3><button class="btn-download" style="width:100%;margin-top:6px;" onclick="downloadPDFDatabase()">📥 Download Database Santri - PDF</button><button class="btn-download" style="width:100%;margin-top:8px;background:#0a6b2e;" onclick="downloadPDFTazali()">📥 Download Rekap Tazali - PDF</button></div><div class="box"><h3>⚠️ Tunggakan SPP</h3><div id="listTunggakan"></div></div><div class="box"><h3>📊 Rekap Keuangan Per Kelas</h3><div id="rekapKeuanganKelas"></div></div></div>
 
 <div class="modal" id="modalSPP"><div class="modal-box"><div class="modal-head"><b id="judulSPP">SPP Bulan</b><button onclick="tutupSPP()">X</button></div><div class="modal-body" id="bodySPP"></div></div></div>
@@ -136,9 +124,9 @@ function doLogout(){ if(!confirm("Keluar dari Admin?")) return; sessionStorage.r
 document.getElementById('loginPass').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
 if(sessionStorage.getItem('loginAdmin')==='1'){ document.getElementById('pageLogin').classList.add('sembunyi'); }
 function pindahHalaman(id){ document.querySelectorAll('.halaman').forEach(h=>h.classList.remove('aktif')); document.getElementById(id).classList.add('aktif'); window.scrollTo(0,0); if(id==='pageBeranda') renderBeranda(); if(id==='pageDataSantri'){ renderDatabase(); renderRekap(); } if(id==='pageJajan') renderRekapJajanHariIni(); if(id==='pageTazali') renderTazali(); if(id==='pageLaporan') renderLaporan(); }
-function renderBeranda(){ let jajanHariIniTotal=0, terkunciCount=0, bermasalah=[], totalTazali=0; tazaliList.forEach(z=> totalTazali+=z.nominal||0); santriList.forEach(s=>{ const h=jajanHariIni(s); jajanHariIniTotal+=h; if(terkunci(s)){ terkunciCount++; bermasalah.push(s); } }); document.getElementById('statTotalSantri').innerText=santriList.length; document.getElementById('statJajanHariIni').innerText=fmtRp(jajanHariIniTotal); document.getElementById('statTazali').innerText=fmtRp(totalTazali); document.getElementById('statSantriMenu').innerText=santriList.length+" santri"; document.getElementById('listJajanBermasalah').innerHTML=bermasalah.length?bermasalah.map(s=>`<div style="padding:8px;border:1px solid #ffcccc;background:#ffebee;border-radius:8px;margin-bottom:6px;">🔒 <b>${s.nama}</b> - ${s.kelas} ${s.jk} - ${fmtRp(jajanHariIni(s))} / ${fmtRp(getTarget(s))} <button class="btn-jajan" onclick="bukaJajan(${santriList.indexOf(s)})">💰</button></div>`).join(""):`<p style="color:green;">✅ Hari ini belum ada santri yang lewat target.</p>`; }
+function renderBeranda(){ let totalTazali=0; tazaliList.forEach(z=> totalTazali+=z.nominal||0); if(document.getElementById('statSantriMenu')) document.getElementById('statSantriMenu').innerText=santriList.length+" santri"; }
 function renderLaporan(){ let tung=[]; santriList.forEach(s=>{ let belumBulan=[]; Object.keys(s.bayar||{}).forEach(k=>{ const d=s.bayar[k]; if(adaCeklis(d)&&!statusPokok(d).lunas) belumBulan.push(k+" ("+statusPokok(d).belum.join(", ")+")"); }); if(belumBulan.length) tung.push({s,belumBulan}); }); document.getElementById('listTunggakan').innerHTML=tung.length?tung.map(t=>`<div style="padding:8px;border:1px solid #ffcccc;background:#ffebee;border-radius:8px;margin-bottom:6px;"><b>${t.s.nama}</b> - ${t.s.kelas} ${t.s.jk}<br><small>${t.belumBulan.join(" • ")}</small></div>`).join(""):`<p style="color:green;">✅ Semua santri lunas pokok.</p>`; document.getElementById('rekapKeuanganKelas').innerHTML=KELAS.map(k=>{ const list=santriList.filter(s=>s.kelas===k); let total=0; list.forEach(s=>{ Object.values(s.bayar||{}).forEach(d=>{ if(adaCeklis(d)) total+=hitungTotalCeklis(d).t; }); }); return `<div style="padding:8px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;"><b>${k}</b><span>${list.length} santri • ${fmtRp(total)}</span></div>`; }).join(""); }
-function updateJamLive(){ const now=new Date(); document.getElementById('tglLive').innerText=now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); document.getElementById('jamLive').innerText=now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
+function updateJamLive(){ const now=new Date(); document.getElementById('tglLive').innerText=now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); document.getElementById('jamLive').innerText="Sekarang Jam: "+now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+" WIB"; }
 updateJamLive(); setInterval(updateJamLive,1000);
 async function loadJadwalSholat(){ document.getElementById('tglBeranda').innerText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); const cadangan=[{nama:'Subuh',jam:'04:12'},{nama:'Dzuhur',jam:'11:48'},{nama:'Ashar',jam:'15:12'},{nama:'Maghrib',jam:'18:02'},{nama:'Isya',jam:'19:15'}]; function tampilkan(list){ const now=new Date(); const nowMenit=now.getHours()*60+now.getMinutes(); let berikutnya=list[0], selisih=9999; list.forEach(s=>{ const [h,m]=s.jam.split(':').map(Number); let d=h*60+m-nowMenit; if(d<0)d+=1440; if(d<selisih){selisih=d;berikutnya=s;} }); document.getElementById('jadwalSholat').innerHTML=list.map(s=>{ const aktif=s.nama===berikutnya.nama; return `<div style="background:${aktif?'#0a6b2e':'#f5f5f5'};color:${aktif?'#fff':'#333'};padding:8px 2px;border-radius:10px;"><small>${s.nama}</small><br><b>${s.jam}</b>${aktif?'<br><small>Berikutnya</small>':''}</div>`; }).join(""); document.getElementById('sholatBerikutnya').innerText=`⏰ ${berikutnya.nama} dalam ${Math.floor(selisih/60)} jam ${selisih%60} menit lagi`; } tampilkan(cadangan); try{ const res=await fetch(`https://api.aladhan.com/v1/timingsByCoordinates/${new Date().toISOString().slice(0,10)}?latitude=-7.48&longitude=107.31&method=20`); const json=await res.json(); const t=json.data.timings; tampilkan([{nama:'Subuh',jam:t.Fajr.slice(0,5)},{nama:'Dzuhur',jam:t.Dhuhr.slice(0,5)},{nama:'Ashar',jam:t.Asr.slice(0,5)},{nama:'Maghrib',jam:t.Maghrib.slice(0,5)},{nama:'Isya',jam:t.Isha.slice(0,5)}]); }catch(e){} }
 loadJadwalSholat(); setInterval(loadJadwalSholat,60000);
